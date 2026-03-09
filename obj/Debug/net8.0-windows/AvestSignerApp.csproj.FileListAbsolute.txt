@@ -5,6 +5,7 @@ D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\AvestSignerApp.GeneratedMSBuil
 D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\AvestSignerApp.AssemblyInfoInputs.cache
 D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\AvestSignerApp.AssemblyInfo.cs
 D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\AvestSignerApp.csproj.CoreCompileInputs.cache
+D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\AvestSignerApp.sourcelink.json
 D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\Avalonia\references
 D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\Avalonia\original.dll
 D:\rpo\C#\AvestSignerApp\obj\Debug\net8.0-windows\Avalonia\original.pdb

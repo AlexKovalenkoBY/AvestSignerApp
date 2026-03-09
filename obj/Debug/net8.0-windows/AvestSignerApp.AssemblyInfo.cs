@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AvestSignerApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56428d067f50260e5912ea315fdc7134e78263fe")]
 [assembly: System.Reflection.AssemblyProductAttribute("AvestSignerApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AvestSignerApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
