@@ -1,0 +1,12 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com"
+        x:Class="AvestSignerApp.MainWindow"
+        Title="Avest Signer" Width="400" Height="450">
+    <StackPanel Margin="20" Spacing="10">
+        <Button Name="OpenBtn" Content="Выбрать файл" />
+        <TextBox Name="PathBox" IsReadOnly="True" />
+        <ListBox Name="CertListBox" Height="150" />
+        <Button Name="SignBtn" Content="ПОДПИСАТЬ" />
+        <TextBlock Name="StatusLabel" Foreground="Blue" />
+    </StackPanel>
+</Window>
