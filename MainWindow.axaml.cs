@@ -1,3 +1,4 @@
+#nullable enable
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
@@ -17,7 +18,6 @@ public partial class MainWindow : Window
     {
         Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this);
         
-        // Ручная подписка на события кнопок
         var openBtn = this.FindControl<Button>("OpenBtn");
         var signBtn = this.FindControl<Button>("SignBtn");
         
@@ -30,26 +30,25 @@ public partial class MainWindow : Window
     private void LoadCertificates()
     {
         var certList = this.FindControl<ListBox>("CertListBox");
-        if (certList == null) return;
-
         using var store = new X509Store(StoreName.My, StoreLocation.CurrentUser);
         store.Open(OpenFlags.ReadOnly);
-        // Загружаем все сертификаты из личного хранилища
-        certList.ItemsSource = store.Certificates.Cast<X509Certificate2>().ToList();
+        if (certList != null)
+            certList.ItemsSource = store.Certificates.Cast<X509Certificate2>().ToList();
     }
 
-    private async void OnOpenFileClick(object? sender, RoutedEventArgs e)
+  private async void OnOpenFileClick(object? sender, RoutedEventArgs e)
+{
+    var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { AllowMultiple = false });
+    // Исправлено: берем первый файл из списка
+    var file = files?.FirstOrDefault();
+    if (file != null)
     {
-        var storage = this.StorageProvider;
-        var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions { AllowMultiple = false });
-        
-        if (files != null && files.Count > 0)
-        {
-            _selectedFilePath = files[0].Path.LocalPath;
-            var pathBox = this.FindControl<TextBox>("PathBox");
-            if (pathBox != null) pathBox.Text = _selectedFilePath;
-        }
+        _selectedFilePath = file.Path.LocalPath;
+        var pathBox = this.FindControl<TextBox>("PathBox");
+        if (pathBox != null) pathBox.Text = _selectedFilePath;
     }
+}
+
 
     private void OnSignClick(object? sender, RoutedEventArgs e)
     {
@@ -62,13 +61,10 @@ public partial class MainWindow : Window
         try {
             byte[] data = File.ReadAllBytes(_selectedFilePath);
             ContentInfo ci = new ContentInfo(data);
-            SignedCms sc = new SignedCms(ci, false); // false = присоединенная подпись
+            SignedCms sc = new SignedCms(ci, false);
             sc.ComputeSignature(new CmsSigner(cert));
-            
-            byte[] signature = sc.Encode();
-            File.WriteAllBytes(_selectedFilePath + ".p7s", signature);
-            
-            if (statusLabel != null) statusLabel.Text = "Успешно! Создан файл .p7s";
+            File.WriteAllBytes(_selectedFilePath + ".p7s", sc.Encode());
+            if (statusLabel != null) statusLabel.Text = "Успешно подписано!";
         } catch (Exception ex) {
             if (statusLabel != null) statusLabel.Text = "Ошибка: " + ex.Message;
         }

@@ -1,1 +1,1 @@
- <Application xmlns='https://github.com' xmlns:x='http://schemas.microsoft.com' x:Class='AvestSignerApp.App' RequestedThemeVariant='Default'><Application.Styles><FluentTheme /></Application.Styles></Application>
+<Application xmlns='https://github.com/avaloniaui' xmlns:x='https://schemas.microsoft.com' x:Class='AvestSignerApp.App' RequestedThemeVariant='Default'><Application.Styles><FluentTheme /></Application.Styles></Application>

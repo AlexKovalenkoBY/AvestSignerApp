@@ -13,12 +13,12 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = AvestSignerApp
-build_property.ProjectDir = D:\rpo\C#\AvestSignerApp\
+build_property.ProjectDir = d:\rpo\C#\AvestSignerApp\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 
-[D:/rpo/C\#/AvestSignerApp/App.axaml]
+[d:/rpo/C\#/AvestSignerApp/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[D:/rpo/C\#/AvestSignerApp/MainWindow.axaml]
+[d:/rpo/C\#/AvestSignerApp/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
